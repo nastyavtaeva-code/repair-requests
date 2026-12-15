@@ -41,14 +41,12 @@ HTML5 · CSS3 (Grid, Flexbox, медиазапросы) · JavaScript (ES6+) · 
 
 ```
 repair-requests/
-├── index.html            — страница приложения
-├── css/styles.css        — оформление и адаптивность
-├── js/app.js             — логика приложения
-├── img/hero.webp         — иллюстрация шапки (WebP)
-├── img/hero.jpg          — резервный формат
-├── docs/test_app.py      — автотесты (45 проверок, Playwright)
 ├── docs/screenshots/     — скриншоты работы
-└── docs/lighthouse/      — отчёты Lighthouse (JSON) и скриншоты оценок
+├── docs/lighthouse/      — отчёты Lighthouse (JSON) и скриншоты оценок
+├── .gitignore            — исключения для Git
+├── LICENSE               — лицензия MIT
+└── README.md             — описание проекта
+
 ```
 
 ## Сущность Request
