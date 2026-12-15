@@ -1,0 +1,19 @@
+# системные и временные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+
+# зависимости и кэши
+node_modules/
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+.cache/
+
+# редакторы
+.vscode/
+.idea/
+*.swp
