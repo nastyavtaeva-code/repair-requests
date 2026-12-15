@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Веб-приложение для учёта заявок на ремонт оборудования: регистрация обращений, приоритеты, статусы New/Done, поиск и фильтрация.">
+  <title>Учёт заявок на ремонт оборудования</title>
+  <meta property="og:title" content="Учёт заявок на ремонт оборудования">
+  <meta property="og:description" content="Регистрация заявок на ремонт оборудования, контроль приоритетов и статусов выполнения.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M10 22l8-8m0 0l-2-4 6 2-4 2m-8 8l-2 2m10-10l4-4-2 6' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <picture>
+      <source srcset="img/hero.webp" type="image/webp">
+      <img class="hero" src="img/hero.jpg" width="1200" height="571" alt="Рабочее место техника: монитор, системный блок, инструменты и список заявок на планшете" fetchpriority="high">
+    </picture>
+    <div class="header-inner">
+      <h1>Учёт заявок на ремонт оборудования</h1>
+      <p class="subtitle">Регистрируйте обращения, назначайте приоритет и контролируйте выполнение</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Новая заявка</h2>
+
+      <form id="request-form" novalidate>
+        <div class="field">
+          <label for="title">Заголовок <span class="req" aria-hidden="true">*</span></label>
+          <input id="title" name="title" type="text" maxlength="100" autocomplete="off"
+                 placeholder="Например: не включается монитор"
+                 aria-required="true" aria-describedby="title-error">
+          <p class="error" id="title-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="description">Описание <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="4" maxlength="1000"
+                    placeholder="Опишите неисправность (не менее 10 символов)"
+                    aria-required="true" aria-describedby="description-error"></textarea>
+          <p class="error" id="description-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="priority">Приоритет</label>
+          <select id="priority" name="priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Добавить заявку</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Заявки</h2>
+        <p class="stats" id="stats" aria-live="polite"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="field field-grow">
+          <label for="search">Поиск по заголовку</label>
+          <input id="search" type="search" placeholder="Введите часть заголовка" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter">Фильтр по приоритету</label>
+          <select id="filter">
+            <option value="all" selected>Все приоритеты</option>
+            <option value="high">Высокий</option>
+            <option value="medium">Средний</option>
+            <option value="low">Низкий</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="request-list" class="request-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty" hidden>Заявок пока нет. Добавьте первую заявку в форме слева.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>Учебная практика по ПМ.03 · данные хранятся локально в браузере (localStorage)</p>
+  </footer>
+</body>
+</html>
