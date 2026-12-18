@@ -172,6 +172,12 @@ def main():
         print("TC-17. Консоль браузера без ошибок")
         check("ошибок в консоли нет", len(console_errors) == 0, "; ".join(console_errors[:3]))
 
+        print("TC-18. Массив неверной схемы в localStorage ([1,2,3]) не ломает приложение")
+        page.evaluate("localStorage.setItem('repairRequests', '[1,2,3]')")
+        page.reload()
+        make_request(page, "Заявка после сброса", "Проверка работы формы после отбрасывания неверных данных", "medium")
+        check("неверный массив отброшен, новая заявка добавлена", page.locator(".request-item").count() == 1)
+
         browser.close()
 
     print("\n" + "=" * 60)
