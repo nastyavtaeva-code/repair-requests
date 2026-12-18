@@ -28,7 +28,10 @@ function loadRequests() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     const data = raw ? JSON.parse(raw) : [];
-    return Array.isArray(data) ? data : [];
+    const isValid = Array.isArray(data) && data.every(
+      (r) => r && typeof r.title === 'string' && typeof r.description === 'string'
+    );
+    return isValid ? data : [];
   } catch (e) {
     return [];
   }
